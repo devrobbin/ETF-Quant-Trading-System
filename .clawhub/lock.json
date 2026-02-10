@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-browser-clawdbot": {
+      "version": "0.1.0",
+      "installedAt": 1770370671049
+    },
+    "email": {
+      "version": "1.1.0",
+      "installedAt": 1770375907955
+    }
+  }
+}

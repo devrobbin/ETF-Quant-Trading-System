@@ -1,0 +1,32 @@
+# A股AI量化交易系统依赖
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+
+# A股数据接口
+akshare>=1.11.0
+
+# 财经新闻数据
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# 配置文件处理
+pyyaml>=6.0.1
+
+# 日志记录
+loguru>=0.7.0
+
+# 时间处理
+python-dateutil>=2.8.2
+
+# 数据验证
+pydantic>=2.0.0
+
+# 测试
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# 可选：数据库（如果需要持久化）
+# sqlalchemy>=2.0.0
+# redis>=4.6.0

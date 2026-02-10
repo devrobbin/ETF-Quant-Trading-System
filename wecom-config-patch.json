@@ -1,0 +1,14 @@
+{
+  "channels.wecom": {
+    "enabled": true,
+    "webhookPath": "/wecom",
+    "token": "xrCWVO5ZQSmmrSozfnBq",
+    "encodingAESKey": "7lXLeEM0JE8gteuaVdGps1zVDzhlB4mIUWIqcmO6xeq",
+    "corpId": "YOUR_CORPID_HERE",
+    "agentId": "YOUR_AGENTID_HERE",
+    "secret": "YOUR_SECRET_HERE",
+    "capabilities": {
+      "groupMessaging": true
+    }
+  }
+}

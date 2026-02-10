@@ -1,0 +1,65 @@
+{
+  "description": "XuAnSong A股量化交易股票池",
+  "last_updated": "2026-02-07",
+  "categories": {
+    "blue_chip": {
+      "name": "蓝筹股",
+      "description": "大盘蓝筹股，流动性好，适合稳健策略",
+      "stocks": [
+        {"code": "600519", "name": "贵州茅台", "weight": 10},
+        {"code": "000858", "name": "五粮液", "weight": 8},
+        {"code": "601318", "name": "中国平安", "weight": 8},
+        {"code": "601398", "name": "工商银行", "weight": 5},
+        {"code": "601288", "name": "农业银行", "weight": 5},
+        {"code": "601628", "name": "中国人寿", "weight": 5},
+        {"code": "000333", "name": "美的集团", "weight": 6},
+        {"code": "000651", "name": "格力电器", "weight": 6},
+        {"code": "600276", "name": "恒瑞医药", "weight": 7},
+        {"code": "603288", "name": "海天味业", "weight": 6}
+      ]
+    },
+    "tech_growth": {
+      "name": "科技成长股",
+      "description": "科技、新能源等高成长股票",
+      "stocks": [
+        {"code": "002594", "name": "比亚迪", "weight": 8},
+        {"code": "300750", "name": "宁德时代", "weight": 10},
+        {"code": "603259", "name": "药明康德", "weight": 7},
+        {"code": "600031", "name": "三一重工", "weight": 5},
+        {"code": "002230", "name": "科大讯飞", "weight": 6},
+        {"code": "603501", "name": "韦尔股份", "weight": 6},
+        {"code": "300014", "name": "亿纬锂能", "weight": 5},
+        {"code": "002812", "name": "恩捷股份", "weight": 5}
+      ]
+    },
+    "index_etf": {
+      "name": "指数ETF",
+      "description": "宽基指数ETF，分散风险",
+      "stocks": [
+        {"code": "510300", "name": "沪深300ETF", "weight": 15},
+        {"code": "510500", "name": "中证500ETF", "weight": 10},
+        {"code": "159915", "name": "创业板ETF", "weight": 8},
+        {"code": "588000", "name": "科创50ETF", "weight": 5}
+      ]
+    }
+  },
+  "selection_criteria": {
+    "liquidity": {
+      "min_daily_volume": 10000000,
+      "min_market_cap": 5000000000
+    },
+    "volatility": {
+      "max_daily_change": 0.1,
+      "max_annual_volatility": 0.5
+    },
+    "fundamentals": {
+      "min_roe": 0.05,
+      "max_debt_ratio": 0.7
+    }
+  },
+  "rebalance": {
+    "frequency": "weekly",
+    "day": "friday",
+    "time": "14:30"
+  }
+}

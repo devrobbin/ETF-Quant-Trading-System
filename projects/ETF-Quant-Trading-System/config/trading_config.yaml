@@ -1,0 +1,146 @@
+# A股AI量化交易系统 - 交易配置
+
+# 系统模式
+mode: paper_trading  # paper_trading: 模拟盘, live_trading: 实盘
+simulation_days: 60   # 模拟盘运行天数，验证通过后切换实盘
+
+# 交易时间
+market_hours:
+  pre_market: "09:15"    # 集合竞价开始
+  open: "09:30"          # 开盘
+  morning_close: "11:30" # 上午收盘
+  afternoon_open: "13:00" # 下午开盘
+  close: "15:00"         # 收盘
+
+# 账户配置
+account:
+  initial_capital: 100000  # 初始资金（元）
+  max_positions: 10        # 最大持仓数量
+  max_single_position_pct: 20  # 单只股票最大仓位（占总资金百分比）
+  min_single_position_pct: 5   # 单只股票最小仓位（占总资金百分比）
+  reserve_cash_pct: 10     # 预留现金比例（用于补仓或新股）
+
+# 数据源配置
+data_sources:
+  primary: akshare        # 主要数据源
+  backup: tushare         # 备用数据源
+  
+  # AkShare配置
+  akshare:
+    enable: true
+    delay_ms: 100         # API调用间隔（毫秒）
+    
+  # Tushare配置（可选）
+  tushare:
+    enable: false
+    token: ""             # 需要在config_local.yaml中配置
+    
+  # 新闻数据源
+  news:
+    enable: true
+    sources:
+      - eastmoney        # 东方财富
+      - sina             # 新浪财经
+    update_interval: 300  # 新闻更新间隔（秒）
+
+# AI分析配置
+ai_analysis:
+  # OpenClaw配置
+  openclaw:
+    skill_name: xu-qa-skill
+    check_interval: 300   # AI分析间隔（秒）
+    
+  # 分析维度
+  factors:
+    technical: true       # 技术分析
+    fundamental: true   # 基本面分析
+    sentiment: true     # 情绪分析
+    macro: false          # 宏观分析（暂时关闭）
+    
+  # 信号阈值
+  thresholds:
+    buy_confidence: 0.7   # 买入信号置信度阈值
+    sell_confidence: 0.7  # 卖出信号置信度阈值
+    hold_confidence: 0.5  # 持有信号置信度阈值
+
+# 风控配置
+risk_management:
+  # 止损设置
+  stop_loss:
+    enable: true
+    type: percentage      # percentage: 百分比止损, fixed: 固定金额
+    value: 5              # 亏损超过5%止损
+    
+  # 止盈设置
+  take_profit:
+    enable: true
+    type: percentage
+    value: 10             # 盈利超过10%止盈
+    
+  # 跟踪止损
+  trailing_stop:
+    enable: true
+    activation: 5         # 盈利5%后启动跟踪止损
+    distance: 3           # 回撤3%时触发
+    
+  # 波动率过滤
+  volatility_filter:
+    enable: true
+    max_daily_change: 10  # 单日涨跌幅超过10%的股票不交易
+    
+  # 黑名单
+  blacklist:
+    enable: true
+    stocks: []            # 禁止交易的股票代码列表
+    industries: []        # 禁止交易的行业列表
+
+# 交易执行配置
+execution:
+  # 下单方式
+  order_type: limit       # market: 市价单, limit: 限价单
+  limit_price_offset: 0.1 # 限价单价格偏移（相对于当前价的百分比）
+  
+  # 拆单设置
+  split_orders:
+    enable: true
+    max_amount_per_order: 50000  # 单笔最大金额（元）
+    
+  # 时间设置
+  timing:
+    avoid_first_30min: true   # 开盘后30分钟内不交易（避免波动）
+    avoid_last_30min: true    # 收盘前30分钟内不交易
+
+# 通知配置
+notifications:
+  enable: true
+  channels:
+    wecom: true             # 企业微信通知
+    email: false            # 邮件通知
+    sms: false              # 短信通知
+  
+  events:
+    trade_signal: true      # 交易信号
+    order_executed: true      # 订单执行
+    stop_loss_triggered: true # 止损触发
+    daily_report: true        # 日报
+    error_alert: true         # 错误告警
+
+# 日志配置
+logging:
+  level: INFO              # DEBUG, INFO, WARNING, ERROR
+  file: logs/trading.log
+  max_size: 100MB
+  backup_count: 10
+  
+  # 数据库日志（可选）
+  database:
+    enable: false
+    connection: ""
+
+# 回测配置（仅用于回测模式）
+backtest:
+  enable: false
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_capital: 100000
+  benchmark: "000300.SH"  # 沪深300作为基准
